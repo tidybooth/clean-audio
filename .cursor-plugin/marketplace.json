@@ -1,0 +1,16 @@
+{
+  "name": "tidybooth",
+  "owner": {
+    "name": "Tidybooth"
+  },
+  "metadata": {
+    "description": "Cleans the sound of lessons, podcasts, interviews and screen recordings. Lowers steady background noise free, on your computer. For echo and changing noise it can use Tidybooth, a paid service with 30 free minutes: it shows the price and asks before anything is uploaded. Never changes the original."
+  },
+  "plugins": [
+    {
+      "name": "tidybooth",
+      "source": "./",
+      "description": "Cleans the sound of lessons, podcasts, interviews and screen recordings. Lowers steady background noise free, on your computer. For echo and changing noise it can use Tidybooth, a paid service with 30 free minutes: it shows the price and asks before anything is uploaded. Never changes the original."
+    }
+  ]
+}
