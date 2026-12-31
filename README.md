@@ -1,31 +1,51 @@
-# Clean audio, a free add-on for AI assistants
+# Clean audio: remove echo and background noise with your AI assistant
 
-Tell your assistant "clean the sound in this video". It finds out what is wrong with the sound, takes out steady background noise free, on your computer, and saves a clean copy next to your file. Your original is never changed.
+A free add-on and an MCP server for Claude Code, Codex and other AI assistants. Tell your assistant "clean the sound in this video", and it saves a clean copy next to your file. Your original is never changed.
 
-If the trouble is echo, or noise that keeps changing, as in a moving car, a free filter can't do much. Then the assistant can offer you [Tidybooth](https://tidybooth.com/?from=github), our online service that takes out echo and noise. The first 30 minutes are free. It shows you the price and asks you first. Nothing is uploaded without your yes.
+There are two ways to use it:
 
-Tested with Claude Code and Codex. Other assistants that use skills and can run commands on your computer, such as Grok Build (formerly Cursor), should manage it too, but we haven't tried those yet.
+- **The add-on.** It finds out what is wrong with the sound and takes out steady background noise free, on your computer. If the trouble is echo, or noise that keeps changing, as in a moving car, a free filter can't do much. Then the assistant can offer you Tidybooth. It shows you the price and asks you first. Nothing is uploaded without your yes.
+- **The MCP server.** It connects your assistant straight to [Tidybooth](https://tidybooth.com/for-agents?from=github), our online service that removes room echo (reverb) and background noise from recordings of people talking.
+
+## Tidybooth in short
+
+- **Takes** audio and video: MP4, MOV, MKV, WebM, MP3, WAV, M4A and FLAC, up to 5 GB and 4 hours each. A video comes back as a video, with the same picture. The command your assistant runs sends up to 100 MB. Larger files go through [our page](https://tidybooth.com/drop?from=github).
+- **Costs** nothing for the first 30 minutes, with no account and no key. After that $10 for 8 hours, paid once. No subscription, and hours never expire. A file that is already clean, or that fails, costs nothing.
+- **Deletes** your files after 24 hours and never uses them for training.
+- **Isn't for** songs, live calls or two people talking at once. Music playing under a voice is taken out with the noise.
 
 ## Install
 
-**Claude Code**
+**The add-on in Claude Code**
 
 ```
 claude plugin install tidybooth --marketplace tidybooth/clean-audio
 ```
 
-**Codex**
+**The add-on in Codex**
 
 ```
 codex plugin marketplace add tidybooth/clean-audio
 codex plugin add tidybooth@tidybooth
 ```
 
-**Any other assistant that uses skills** (not tried yet)
+**The add-on in any other assistant that uses skills** (not tried yet)
 
 ```
 npx skills add tidybooth/clean-audio
 ```
+
+**The MCP server in Claude Code**
+
+```
+claude mcp add --transport http tidybooth 'https://tidybooth.com/mcp?from=github'
+```
+
+Other assistants that take a remote MCP server need only the address: `https://tidybooth.com/mcp?from=github`. There is nothing to sign in to. Its tools are `check` (price and limits), `clean` (the command that sends a file and saves the clean copy) and `get_result`.
+
+**In the Claude app**, add [Tidybooth from Claude's own list](https://claude.ai/directory/tidybooth). There it gives you the price and a link where you clean the recording.
+
+The add-on is tested with Claude Code and Codex. Other assistants that use skills and can run commands on your computer, such as Grok Build (formerly Cursor), should manage it too, but we haven't tried those yet.
 
 ## Then just ask
 
