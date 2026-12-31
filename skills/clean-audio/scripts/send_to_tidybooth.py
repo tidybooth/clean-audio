@@ -2,7 +2,7 @@
 """Has the echo and noise taken out of a recording by Tidybooth, an online service.
 
     python3 send_to_tidybooth.py price FILE
-    python3 send_to_tidybooth.py send FILE [--code TB-XXXX-XXXX-XXXX]
+    python3 send_to_tidybooth.py send FILE
     python3 send_to_tidybooth.py collect LINK FILE
 
 "price" sends nothing. It says what would be sent, where to, and what it costs.
@@ -10,6 +10,10 @@
 clean sound, and puts it into a copy of the recording. The picture never leaves
 this computer. "collect" does the second half again, after a payment or when
 "send" was interrupted.
+
+Bought hours come as a credit code. A person types it on the payment page, or saves
+it once in the environment variable TIDYBOOTH_CODE. It is never part of a command
+and never printed.
 
 All three also take --folder FOLDER (where to save) and --track N. The original is
 opened only for reading. Needs ffmpeg, curl, and Python 3.8 or newer.
@@ -72,15 +76,22 @@ def file_name(recording, ending):
 
 # --- Talking to the site -----------------------------------------------------
 
-def curl(work, words):
-    """Gives back the status, what the site says about the recording, and the answer's file."""
+def saved_code():
+    """The credit code the person saved on this computer, or nothing."""
+    return os.environ.get("TIDYBOOTH_CODE", "").strip()
+
+
+def curl(work, words, secret=""):
+    """Gives back the status, what the site says about the recording, and the answer's file.
+
+    A secret goes to curl through its input, because other programs can read a command."""
     program = shutil.which("curl")
     if not program:
         raise Problem("curl was not found on this computer. It is the free program that sends "
                       "the sound (https://curl.se).")
     head, answer = os.path.join(work, "head"), os.path.join(work, "answer")
     done = subprocess.run([program, "-sS", "--proto", ONLY, "-D", head, "-o", answer] + words,
-                          cwd=work, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          cwd=work, input=secret.encode("utf-8"), stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE)
     status, said = 0, ""
     if os.path.exists(head):
@@ -128,14 +139,17 @@ def price(options):
           "Privacy: %s/privacy" % (SITE, SITE))
     print("Length: %s. That counts as %d minute%s." % (local.how_long(recording.seconds), minutes,
                                                        "" if minutes == 1 else "s"))
-    if minutes <= FREE_MINUTES:
+    if saved_code():
+        print("Price: the minutes come off the credit code saved on this computer, if it holds "
+              "enough. Hours cost %s" % PRICE)
+    elif minutes <= FREE_MINUTES:
         print("Price: free, if enough of the %d free minutes are left. They come once per internet "
               "connection. After that: %s" % (FREE_MINUTES, PRICE))
     else:
         print("Price: this is longer than the %d free minutes, so it needs bought hours: %s"
               % (FREE_MINUTES, PRICE))
     print("Without enough minutes nothing is cleaned or charged. The site then gives a link where "
-          "the person can buy hours.")
+          "the person can buy hours or use a credit code they have.")
     print("Nothing was sent.")
     return 0
 
@@ -146,10 +160,11 @@ def send(options):
     with Work(folder) as work:
         path = sound_alone(recording, work)
         ending = os.path.splitext(path)[1]
-        words = ["--form-string", "code=" + options.code] if options.code else []
+        code = saved_code()
+        words = ["-F", "code=<-"] if code else []
         words += ["-F", 'file=@"sound%s";filename="%s"' % (ending, file_name(recording, ending)),
                   "--form-string", "later=1", SITE + "/clean?from=addon"]
-        status, said, answer = curl(work, words)
+        status, said, answer = curl(work, words, code)
         link = LINK.search(said)
         if status not in (202, 402) or not link:
             raise Problem("Tidybooth says: %s" % without_command(said))
@@ -263,8 +278,6 @@ def main(words=None):
         if name == "collect":
             job.add_argument("link", help="the link that \"send\" printed")
         job.add_argument("file", help="the recording, sound or video")
-        if name == "send":
-            job.add_argument("--code", help="a credit code, for bought hours")
         job.add_argument("--folder", help="where to save. Left out, next to the original")
         job.add_argument("--track", type=int, help="which sound track, counted from 0")
     options = parser.parse_args(words)

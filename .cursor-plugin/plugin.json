@@ -1,6 +1,6 @@
 {
   "name": "tidybooth",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Cleans the sound of lessons, podcasts, interviews and screen recordings. Lowers steady background noise free, on your computer. For echo and changing noise it can use Tidybooth, a paid service with 30 free minutes: it shows the price and asks before anything is uploaded. Never changes the original.",
   "author": {
     "name": "Tidybooth"

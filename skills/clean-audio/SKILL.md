@@ -63,8 +63,8 @@ It uploads only the sound, waits, and saves `lesson-clean.mp4` next to the origi
 
 It ends with a private link where the person can compare before and after. The link opens only in the first browser that uses it, so it is for the person to open.
 
-- **Not enough free minutes:** nothing is cleaned or charged. The program prints a link where the person can buy hours, and the command that collects the clean copy after the payment.
-- **The person has a credit code** (`TB-` and twelve characters): `--code TB-XXXX-XXXX-XXXX` uses it.
+- **Not enough free minutes:** nothing is cleaned or charged. The program prints a link where the person can buy hours, or use a credit code they already have, and the command that collects the clean copy afterwards.
+- **The person has a credit code:** they type it themselves on the page that link opens, under "I have a code". You don't need to see it, so there is no reason to ask for it. Somebody who cleans often can save it once in the environment variable `TIDYBOOTH_CODE`. The program then uses it by itself and never prints it.
 - **The person says no:** the original stays as it is. If there is noise too, `clean` can still lower that here.
 
 ## 4. Tell the person

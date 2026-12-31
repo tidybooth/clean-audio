@@ -29,7 +29,7 @@ codex plugin marketplace add tidybooth/clean-audio
 codex plugin add tidybooth@tidybooth
 ```
 
-**The add-on in any other assistant that uses skills** (not tried yet)
+**The add-on in any other assistant that uses skills**
 
 ```
 npx skills add tidybooth/clean-audio
@@ -109,9 +109,11 @@ The add-on is a page of instructions for the assistant and two Python programs.
 [`send_to_tidybooth.py`](skills/clean-audio/scripts/send_to_tidybooth.py) is only for sending a recording to Tidybooth, after your yes. It:
 
 - uses `ffmpeg` to take the sound out of your recording, and `curl` to upload it to https://tidybooth.com
-- sends the sound, the file's name, your credit code if you have one, and the word "addon", which tells us that the recording came from here
+- sends the sound, the file's name, and the word "addon", which tells us that the recording came from here. If you saved a credit code in `TIDYBOOTH_CODE`, it sends that too
 - never sends the picture
 - puts the clean sound into a copy of your recording and saves it in the same folder
+
+**If you bought hours,** you have a credit code. Your assistant doesn't need to see it. When a recording needs it, the assistant gives you a link: press "I have a code" there and type it. If you clean often, save the code once on your computer as an environment variable called `TIDYBOOTH_CODE`, and the program uses it by itself.
 
 Tidybooth deletes the files after 24 hours and never uses them for training. If a recording waits for a payment, the 24 hours start when it is paid. [Privacy](https://tidybooth.com/privacy) and [terms](https://tidybooth.com/terms).
 
